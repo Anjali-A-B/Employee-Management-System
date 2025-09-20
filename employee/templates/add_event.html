@@ -1,0 +1,57 @@
+{% extends 'employee_base.html' %}
+{% load static %}
+{% block main %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Event</title>
+    <link rel="stylesheet" href="{% static 'css/add_event.css' %}">
+</head>
+<body>
+    <h1>Add Event</h1>
+    <form method="post" enctype="multipart/form-data" action="{% url 'display_event' %}">
+        {% csrf_token %}
+        <label for="event_name">Event Name:</label>
+        <input type="text" id="event_name" name="event_name"><br><br>
+        
+        <label for="event_date">Event Date:</label>
+        <input type="date" id="event_date" name="event_date"><br><br>
+        
+        <label for="event_description">Event Description:</label>
+        <textarea id="event_description" name="event_description"></textarea><br><br>
+        
+        <label for="event_type">Event Type:</label>
+        <select id="event_type" name="event_type">
+            <option value="Orientation">Orientation</option>
+            <option value="Refresher Course">Refresher Course</option>
+            <option value="Valuation">Valuation</option>
+            <option value="Conference">Conference</option>
+            <option value="Workshop">Workshop</option>
+            <option value="Seminar">Seminar</option>
+            <option value="Other">Other</option>
+        </select><br><br>
+        
+        <label for="role">Role:</label>
+        <select id="role" name="role">
+            <option value="Resource Person">Resource Person</option>
+            <option value="Organizer">Organizer</option>
+            <option value="Speaker">Speaker</option>
+            <option value="Participant">Participant</option>
+        </select><br><br>
+        
+        <label for="venue">Venue:</label>
+        <input type="text" id="venue" name="venue"><br><br>
+        
+        <label for="certificate">Certificate:</label>
+        <input type="file" id="certificate" name="certificate"><br><br>
+        
+        <input type="submit" value="Create Event">
+    </form>
+
+
+    <a href="{% url 'employee_events' %}">Back to Events</a>  <!-- Back button to employee_events -->
+
+</body>
+</html>
+{% endblock %}

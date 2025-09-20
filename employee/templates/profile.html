@@ -1,0 +1,181 @@
+{% extends 'employee_base.html' %}
+{% load static %}
+{% block main %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Profile</title>
+    <link rel="stylesheet" href="{% static 'css/emp_profile.css' %}">
+    <style>
+        body {
+            background-color: #E0BBE4; /* Light gray background */
+            color: black;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        h2 {
+            color: #007bff; /* Blue color */
+        }
+
+        form {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #226b33; /* Green color */
+            border-radius: 8px;
+        }
+
+        label {
+            color: #fff; /* White color */
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #007bff; /* Blue color */
+            color: #fff;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #007bff; /* Blue color */
+            text-decoration: none;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        a:hover {
+            color: #28a745; /* Green color on hover */
+        }
+
+        .profile-picture {
+            display: none; /* Hide by default */
+        }
+        /* Show profile picture only in edit mode */
+        {% if edit_mode %}
+            .profile-picture {
+                display: block;
+            }
+        {% endif %}
+
+    </style>
+    <script>
+        $(function () {
+            $("#id_date_of_birth, #id_date_of_joining").datepicker({
+                dateFormat: 'yy-mm-dd',
+                changeMonth: true,
+                changeYear: true,
+                yearRange: "-100:+0"
+            });
+        });
+    </script>
+</head>
+<body>
+    <h1>Profile</h1>
+    
+    <form method="post" enctype="multipart/form-data">
+        
+        <!-- Show profile picture in edit mode -->
+        {% if edit_mode %}
+            <div class="profile-picture">
+                <!-- Replace this with code to display the profile picture -->
+                <img src="{{ user_profile.profile_picture.url }}" alt="Profile Picture" width="100" height="100">
+            </div>
+        {% endif %}
+
+        <table>
+            <tr>
+                <td><strong>Employee ID: </strong></td>
+                <td>{{ user_profile.employee_id }}</td>
+            </tr>
+            <tr>
+                <td><strong>Name: </strong></td>
+                <td>{{ user_profile.employee_name }}</td>
+            </tr>
+            <tr>
+                <td><strong>Email: </strong></td>
+                <td>{{ user_profile.email }}</td>
+            </tr>
+            <tr>
+                <td><strong>Phone Number: </strong></td>
+                <td>{{ user_profile.phone_number }}</td>
+            </tr>
+            <tr>
+                <td><strong>Aadhar Number: </strong></td>
+                <td>{{ user_profile.aadhar_number }}</td>
+            </tr>
+            <tr>
+                <td><strong>Department: </strong></td>
+                <td>{{ user_profile.department }}</td>
+            </tr>
+            <tr>
+                <td><strong>Gender: </strong></td>
+                <td>{{ user_profile.gender }}</td>
+            </tr>
+            <tr>
+                <td><strong>Date of Birth: </strong></td>
+                <td>{{ user_profile.date_of_birth }}</td>
+            </tr>
+            <tr>
+                <td><strong>Date of Joining: </strong></td>
+                <td>{{ user_profile.date_of_joining }}</td>
+            </tr>
+            <tr>
+                <td><strong>Current Address: </strong></td>
+                <td>{{ user_profile.current_address }}</td>
+            </tr>
+            <tr>
+                <td><strong>Residential Address: </strong></td>
+                <td>{{ user_profile.residential_address }}</td>
+            </tr>
+            <tr>
+                <td><strong>Status: </strong></td>
+                <td>{{ user_profile.status }}</td>
+            </tr>
+            <tr>
+                <td><strong>Salary: </strong></td>
+                <td>{{ user_profile.salary }}</td>
+            </tr>
+
+            <!-- New row for CV -->
+            <tr>
+                <td><strong>CV: </strong></td>
+                <td>
+                    {% if user_profile.cv %}
+                        <a href="{{ user_profile.cv.url }}" target="_self_">View CV</a>
+                    {% else %}
+                        No CV available
+                    {% endif %}
+                </td>
+            </tr>
+
+            <!-- New row for Profile Picture -->
+            <tr>
+                <td><strong>Profile Picture:</strong></td>
+                <td>
+                    {% if user_profile.profile_picture %}
+                        <img src="{{ user_profile.profile_picture.url }}" alt="Profile Picture" width="100" height="100">
+                    {% else %}
+                        No profile picture available
+                    {% endif %}
+                </td>
+            </tr>
+        </table>
+
+        <div class="button-container">
+            <a href="{% url 'edit_profile' %}" class="button1">Edit Profile</a>
+        </div>
+
+    </form>
+</body>
+</html>
+{% endblock %}

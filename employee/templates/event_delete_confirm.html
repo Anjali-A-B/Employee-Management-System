@@ -1,0 +1,82 @@
+
+{% extends 'employee_base.html' %}
+
+{% block main %}
+<html>
+  <head>
+    <style>
+      .center {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh; /* Adjust the height if needed */
+      }
+      
+      .box {
+        border: 5px solid #ccc;
+        padding: 50px;
+        background-color: #f9f9f9;
+      }
+      
+      .box h2 {
+        color: #333;
+      }
+      
+      .box p {
+        margin-bottom: 10px;
+      }
+      
+      .box button {
+        background-color:red;
+        color: white;
+        padding: 10px 15px;
+        text-decoration: none;
+        margin-right: 10px;
+        border: none;
+        cursor: pointer;
+      }
+      
+      .box button:hover.box a:hover {
+        background-color:red;
+      }
+      .box a:hover {
+        background-color:#45a049;
+      }
+
+      .box a {
+        background-color: #45a049;
+      }
+      
+    </style>
+  </head>
+  <body>
+    <div class="center">
+      <div class="box">
+        <h2>Delete Event</h2>
+        <p>Are you sure you want to delete the event?</p>
+        
+        <form method="post" action="{% url 'event_delete' event.id %}">
+          {% csrf_token %}
+          <button type="submit" name="confirm_delete">Yes, delete it </button>
+          <a href="{% url 'employee_events' %}" class="btn">Cancel</a>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
+{% endblock %}
+
+
+<!--{% block content %}
+  <h1>Delete Event</h1>
+
+  <p>Are you sure you want to delete the event "{{ event.event_name }}"?</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, Delete</button>
+  </form>
+
+  <a href="{% url 'employee_events' %}" class="btn btn-primary">Cancel</a>
+</div>
+{% endblock %}-->

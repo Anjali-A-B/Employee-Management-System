@@ -1,0 +1,49 @@
+{% extends 'employee_base.html' %}
+{% load static %}
+{% block main %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Event</title>
+    <link rel="stylesheet" href="{% static 'css/edit_event.css' %}">
+</head>
+<body>
+    <h1>Edit Event</h1>
+    <form method="post" enctype="multipart/form-data" action="">
+        {% csrf_token %}
+        <label for="event_name">Event Name:</label>
+        <input type="text" id="event_name" name="event_name" value="{{ event.event_name }}"><br><br>
+        
+        <label for="event_date">Event Date:</label>
+        <input type="date" id="event_date" name="event_date" value="{{ event.date }}"><br><br>
+        
+        <label for="event_description">Event Description:</label>
+        <textarea id="event_description" name="event_description">{{ event.description }}</textarea><br><br>
+        
+        <label for="event_type">Event Type:</label>
+        <select id="event_type" name="event_type">
+            <option value="Orientation" {% if event.event_type == 'Orientation' %} selected {% endif %}>Orientation</option>
+            <option value="Refresher Course" {% if event.event_type == 'Refresher Course' %} selected {% endif %}>Refresher Course</option>
+            <option value="Valuation" {% if event.event_type == 'Valuation' %} selected {% endif %}>Valuation</option>
+            <!-- Add options for other event types -->
+        </select><br><br>
+        
+        <label for="role">Role:</label>
+        <select id="role" name="role">
+            <option value="Resource Person" {% if event.role == 'Resource Person' %} selected {% endif %}>Resource Person</option>
+            <option value="Organizer" {% if event.role == 'Organizer' %} selected {% endif %}>Organizer</option>
+            <!-- Add options for other roles -->
+        </select><br><br>
+        
+        <label for="venue">Venue:</label>
+        <input type="text" id="venue" name="venue" value="{{ event.venue }}"><br><br>
+        
+        <label for="certificate">Certificate:</label>
+        <input type="file" id="certificate" name="certificate"><br><br>
+        
+        <input type="submit" value="Save Changes">
+    </form>
+</body>
+</html>
+{% endblock %}

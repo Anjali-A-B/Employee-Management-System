@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Registration</title>
+    <link rel="stylesheet" href="{% static 'css/employee_register.css' %}">
+</head>
+<body>
+    <h1>Employee Registration</h1>
+    
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    
+    <form method="post">
+        {% csrf_token %}
+        <label for="employee_id">Employee_id:</label>
+        <input type="text" name="employee_id" required><br>
+        <label for="employee_name">Employee_name:</label>
+        <input type="text" name="employee_name" required><br>
+        <label for="username">Username:</label>
+        <input type="text" name="username" required><br>
+        <label for="password">Password:</label>
+        <input type="password" name="password" required><br>
+        <label for="confirm_password">Confirm Password:</label>
+        <input type="password" name="confirm_password" required><br>
+        <input type="submit" value="Register">
+    </form>
+    <button onclick="location.href='{% url 'employee_login' %}'">Back to Login</button>
+</body>
+</html>

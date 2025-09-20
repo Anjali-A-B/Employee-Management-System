@@ -1,0 +1,18 @@
+{% extends 'employee_base.html'%}
+{% block main %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Confirmation</title>
+</head>
+<body>
+    <h2>Delete Confirmation</h2>
+    <p>Are you sure you want to delete the event "{{ event.name }}"?</p>
+    <form method="post" action="{% url 'delete_employee' event.id %}">
+        {% csrf_token %}
+        <input type="submit" value="Delete">
+        <a href="{% url 'employee_events' %}">Cancel</a>
+    </form>
+</body>
+</html>
+{% endblock %}

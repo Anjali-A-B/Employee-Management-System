@@ -1,0 +1,175 @@
+{% extends 'admin_base.html'%}
+{% load static %}
+{% block main %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ user.username }} - Employee Details</title>
+    <link rel="stylesheet" href="{% static 'emp_profile.css' %}">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color:#E0BBE4;
+            color: #ecf0f1;
+            margin: 0;
+            padding: 0;
+        }
+
+        .cv-container {
+            width: 80%;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #34495e;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #3498db;
+        }
+
+        .profile-picture {
+            float: right;
+            margin-top: -50px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-picture img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group div {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            color: #3498db;
+            flex: 1;
+            margin-right: 10px;
+        }
+
+        .form-group span {
+            padding: 8px;
+            border-radius: 4px;
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            flex: 2;
+            max-width: 100%;
+        }
+
+        .center-button {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: #2ecc71;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <h1>{{ user_profile.employee_name }} - Employee Details</h1>
+
+        <div class="profile-picture">
+            {% if user_profile.profile_picture %}
+                <img src="{{ user_profile.profile_picture.url }}" alt="Profile Picture">
+            {% else %}
+                No profile picture available
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <div>
+                <label for="employee_id">Employee ID</label>
+                <span>{{ user_profile.employee_id }}</span>
+            </div>
+            <label for="first_name">Name</label>
+                <span>{{ user_profile.employee_name }}</span><br><br>
+
+
+                <label for="email">Email</label>
+                <span>{{ user_profile.email }}</span><br><br>
+
+
+                <label for="phone_number">Mobile Number</label>
+                <span> {{ user_profile.phone_number }}</span><br><br>
+
+
+                <label for="aadhar_number">Aadhar Number</label>
+                <span>{{ user_profile.aadhar_number }}</span><br><br>
+
+
+                <label for="department">Department</label>
+                <span>{{ user_profile.department }}</span><br><br>
+
+
+                <label for="gender">Gender</label>
+                <span>{{ user_profile.gender }}</span><br><br>
+
+
+                <label for="date_of_birth">DOB</label>
+                <span>{{ user_profile.date_of_birth }}</span><br><br>
+
+
+                <label for="date_of_joining">Date of Joining</label>
+                <span>{{ user_profile.date_of_joining }}</span><br><br>
+
+
+                <label for="current_aadress">Current Address</label>
+                <span>{{ user_profile.current_address }}</span><br><br>
+
+
+                <label for="residential_address">Residential Address</label>
+                <span>{{ user_profile.residential_address }}</span><br><br>
+
+
+                <label for="salary">Salary</label>
+                <span>{{ user_profile.salary }}</span><br><br>
+
+
+                <label for="status">Status</label>
+                <span>{{ user_profile.status }}</span><br><br>
+
+
+                <div>
+                    <label for="cv" style="margin-bottom: 5px;">CV</label> 
+                    <span style="text-align:center;">
+                        {% if user_profile.cv %}
+                            <a href="{{ user_profile.cv.url }}" target="_self">View CV</a>
+                        {% else %}
+                            No CV available
+                        {% endif %}
+                    <span>
+                </div>
+                
+        </div>
+
+        <div class="center-button">
+            <a class="back-link" href="{% url 'all_employee' %}">Back to All Employees</a>
+        </div>
+    </div>
+</body>
+</html>
+{% endblock %}

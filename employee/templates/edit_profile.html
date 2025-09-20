@@ -1,0 +1,138 @@
+<!-- edit_profile.html -->
+{% extends 'employee_base.html'%}
+{% block main %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <link rel="stylesheet" href="{% static 'css/edit_profile.css' %}">
+
+    <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <!-- Add your CSS links here -->
+    <style>
+        .error-message {
+            color: red;
+        }
+        body {
+            background-color: black/* Light gray background */
+            color: black;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #E0BBE4; /* Light gray background */
+            color: black;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        h2 {
+            color: #007bff; /* Blue color */
+        }
+
+        form {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #226b33; /* Green color */
+            border-radius: 8px;
+        }
+
+        label {
+            color: #fff; /* White color */
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #007bff; /* Blue color */
+            color: #fff;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        a {
+            color: #007bff; /* Blue color */
+            text-decoration: none;
+            margin-top: 10px;
+            display: inline-block;
+        }
+
+        a:hover {
+            color: #28a745; /* Green color on hover */
+        }
+
+        .profile-picture {
+            display: none; /* Hide by default */
+        }
+        /* emp_profile.css */
+/* Rest of your styles remain unchanged */
+/* emp_profile.css */
+
+        .form-container {
+            width: 80%;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+
+        .form-column {
+            display: flex;
+            flex-direction: column;
+            margin-top: 20px;
+        }
+
+        .form-field {
+            margin-bottom: 15px;
+        }
+
+        .field-label {
+            font-weight: bold;
+        }
+
+        .field-value {
+            margin-left: 10px;
+        }
+
+        .center-button {
+            text-align: center;
+        }
+
+/* Rest of your styles remain unchanged */
+
+
+    </style>
+    <script>
+        $(function () {
+            $("#id_date_of_birth, #id_date_of_joining").datepicker({
+                dateFormat: 'yy-mm-dd',
+                changeMonth: true,
+                changeYear: true,
+                yearRange: "-100:+0"
+            });
+        });
+    </script>
+</head>
+<body>
+    <h1>Edit Profile</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save Changes</button>
+    </form>
+    <!-- Add your JavaScript links here -->
+</body>
+</html>
+{% endblock %}

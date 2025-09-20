@@ -1,0 +1,64 @@
+/* edit_profile.css */
+
+/* Body styling */
+body {
+    background-color: #ffffff; /* White background */
+    color: #000000; /* Black text color */
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh; /* Full height of the viewport */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header styling */
+h1 {
+    color: #000000; /* Black header text color */
+}
+
+/* Form styling */
+form {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #f0f0f0; /* Light gray form background */
+    border-radius: 8px;
+}
+
+/* Input and button styling */
+input[type="text"],
+input[type="password"],
+button {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    display: inline-block;
+    border: 1px solid #000000; /* Black border */
+    box-sizing: border-box;
+}
+
+/* Error message styling */
+.error-message {
+    color: red;
+}
+
+/* Save button styling */
+button {
+    background-color: #007bff; /* Blue button background */
+    color: #ffffff; /* White button text color */
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+}
+
+/* Link styling */
+a {
+    color: #007bff; /* Blue link color */
+}
+
+a:hover {
+    color: #0056b3; /* Darker blue on hover */
+}

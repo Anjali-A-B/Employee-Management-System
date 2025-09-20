@@ -1,0 +1,59 @@
+{% extends 'admin_base.html' %}
+{% block main %}
+ 
+
+
+<div clas="card shadow m-2">
+    <div class="card-body">
+        <h5 class="p-2 text-danger" style="border-bottom : 2px solid orange">Employee Events</h5>
+        <form action="{% url 'eventsrch' %}" method="post">
+            {% csrf_token %}
+            <div class="input-group">
+                <input type="text" class="form-control" name="user_name"  placeholder="Enter the Name">
+                <input type="date" class="form-control" name="datepicker" id="datepicker">
+                <div class="input-group-append">
+                    <button class="btn btn-hover" type="submit">Search</button>
+                </div>
+            </div>
+        </form>
+        <h5>{{sel_user}}</h5>
+        <div class="container-fluid">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>S No.</th>
+                    <th>Event Name</th>
+                    <th>Date</th>
+                    <th>Venue</th>
+                    <th>Description</th>
+                    <th>Certificate</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in employee %}
+                    <tr>
+                        <td>{{forloop.counter}}</td>
+                        <td>{{ i.event_name }}</td>
+                        <td>{{i.date}}</td>
+                        <td>{{ i.venue }}</td>
+                        <td>{{ i.description }}</td>
+                        <td>
+                            {% if i.certificate %}
+                                <a href="{{ i.certificate.url }}" target="_self">View Certificate</a>
+                            {% else %}
+                                No certificate available
+                            {% endif %}
+                        </td>
+
+                    
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}

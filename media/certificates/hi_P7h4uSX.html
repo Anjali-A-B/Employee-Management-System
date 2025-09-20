@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    .star-icon {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      font-size: 30px;
+      color: #FFD700;
+      cursor: pointer;
+    }
+    .star-icon:hover{
+      border-radius: 1cm;
+      background-color: black;
+    }
+    .popup {
+      position: fixed;
+      top: 54px;
+      right: 20px;
+      background-color: #FFF;
+      padding: 10px;
+      border-radius:1cm;
+      border: 1px solid #CCC;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="star-icon" onmouseover="showPopup()" onmouseout="hidePopup()" onclick="goToHomePage()">
+    &#9733;
+  </div>
+
+  <div class="popup" id="popup">
+    Click me to switch
+  </div>
+
+  <script>
+    function showPopup() {
+      var popup = document.getElementById("popup");
+      popup.style.display = "block";
+    }
+
+    function hidePopup() {
+      var popup = document.getElementById("popup");
+      popup.style.display = "none";
+    }
+
+    function goToHomePage() {
+      window.location.href = "home.html"; // Replace "home.html" with the actual home page URL
+    }
+  </script>
+</body>
+</html>

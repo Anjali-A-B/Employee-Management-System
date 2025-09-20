@@ -1,0 +1,124 @@
+{% extends 'employee_base.html' %}
+{% load static %}
+{% block main %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Events</title>
+    <link rel="stylesheet" href="{% static 'css/employee_events.css' %}">
+    <style>
+        body {
+            background-color: #E0BBE4;
+            color: black;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        a {
+            text-decoration: none;
+            display: inline-block;
+            padding: 8px 16px;
+        }
+
+        a:hover {
+            background-color: #1c5e9b;
+            color: black;
+        }
+
+        .previous {
+            text-align: center;
+            position: absolute;
+            right:50%;
+            background-color: #f1f1f1;
+            color: black;
+            padding: 10px;
+            text-decoration: none;
+            border-radius: 50%;
+            margin:0 10px;
+        }
+
+        .next {
+            text-align: center;
+            position: absolute;
+            left:50%;
+            background-color: #f1f1f1;
+            color: black;
+            padding: 10px;
+            text-decoration: none;
+            border-radius: 50%;
+            margin:0 10px;
+        }
+
+        .round {
+            border-radius: 50%;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Employee Events</h1>
+    <form method="get" action="{% url 'employee_events1' %}">
+        <input type="text" name="q" placeholder="Search...">
+        <button type="submit">Search</button>
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>Event Name</th>
+                <th>Date</th>
+                <th>Event Type</th>
+                <th>Role</th>
+                <th>Venue</th>
+                <th>Description</th>
+                <th>Certificate</th>
+                <th>Edit</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for event in events %}
+                <tr>
+                    <td>{{ event.event_name }}</td>
+                    <td>{{ event.date }}</td>
+                    <td>{{ event.get_event_type_display }}</td>
+                    <td>{{ event.get_role_display }}</td>
+                    <td>{{ event.venue }}</td>
+                    <td>{{ event.description }}</td>
+                    <td>
+                        {% if event.certificate %}
+                            <a href="{{ event.certificate.url }}" target="_self">View Certificate</a>
+                        {% else %}
+                            No certificate available
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'edit_event_employee' event.event_id %}">Edit</a>
+                    </td>
+                    <td>
+                        <a style="padding: 10px; background-color:red; color:black" href ="{% url 'delete_employee' event.event_id %}">Delete</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="9">No events available.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{% url 'add-event' %}">Add Event</a>
+    <a href="#" class="previous round" onclick="goBack()">&#8249;</a>
+    <a href="#" class="next round" onclick="goForward()">&#8250;</a>
+</body>
+<script>
+    function goBack() {
+        window.history.back();
+    }
+
+    function goForward() {
+        window.history.forward();
+    }
+</script>
+</html>
+
+{% endblock %}
